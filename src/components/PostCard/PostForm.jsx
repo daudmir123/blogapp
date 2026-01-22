@@ -29,7 +29,7 @@ function PostForm({ post }) {
         await service.deleteFile(post.feature_image);
       }
 
-      const dbPost =  await service.updatePost(post.$id, {
+      const dbPost = await service.updatePost(post.$id, {
         ...data,
         feature_image: file ? file.$id : post.feature_image,
       });
@@ -76,8 +76,6 @@ function PostForm({ post }) {
   }, [watch, createSlug, setValue]);
   return (
     <form onSubmit={handleSubmit(submit)}>
-      <h1>hi{userData.$id}</h1>
-
       <div className="w-2/3 px-2">
         <Input
           label="Title"

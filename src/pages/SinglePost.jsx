@@ -18,8 +18,6 @@ function SinglePost() {
     if (slug) {
       service.getPost(slug).then((post) => {
         if (post) {
-          console.log("Post data:", post);
-          console.log("Post userId:", post.userId);
           setPost(post);
         } else {
           navigate("/");
